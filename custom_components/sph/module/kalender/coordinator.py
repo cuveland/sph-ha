@@ -10,9 +10,11 @@ from ...api import current_school_year_start
 from ...api.client import SphAuthClient
 from ...const import (
     CONF_CALENDAR_EVENT_TYPES,
+    CONF_CALENDAR_HIDDEN_TERMS,
     CONF_MODULE_KALENDER,
     CONF_UPDATE_INTERVAL,
     DEFAULT_CALENDAR_EVENT_TYPES,
+    DEFAULT_CALENDAR_HIDDEN_TERMS,
     DEFAULT_MODULE_ENABLED,
     DEFAULT_UPDATE_INTERVAL,
 )
@@ -126,6 +128,27 @@ def normalize_calendar_event_types(event_types=None) -> list[str]:
     return result
 
 
+def hide_calendar_events(events, hidden_terms=None):
+    """Drop SPH calendar entries whose title contains one of the terms.
+
+    Matching is case-insensitive and looks at the title only, so a term
+    never matches the category text of an entry.
+    """
+    terms = [
+        str(term).strip().casefold()
+        for term in (hidden_terms or [])
+        if str(term).strip()
+    ]
+    source = list(events or [])
+    if not terms:
+        return source
+    return [
+        item
+        for item in source
+        if not any(term in str(item.get("summary") or "").casefold() for term in terms)
+    ]
+
+
 def relevant_calendar_events(events, event_types=None):
     """Return SPH calendar entries matching the configured selection.
 
@@ -160,6 +183,9 @@ class SphCalendarCoordinator(DataUpdateCoordinator):
         self.enabled = bool(entry.data.get(CONF_MODULE_KALENDER, DEFAULT_MODULE_ENABLED))
         self.event_types = normalize_calendar_event_types(
             entry.data.get(CONF_CALENDAR_EVENT_TYPES, DEFAULT_CALENDAR_EVENT_TYPES)
+        )
+        self.hidden_terms = normalize_calendar_event_types(
+            entry.data.get(CONF_CALENDAR_HIDDEN_TERMS, DEFAULT_CALENDAR_HIDDEN_TERMS)
         )
         self.manual_store = SphCalendarManualStore(hass, entry.entry_id)
         self._manual_items: list[dict] = []
@@ -259,7 +285,10 @@ class SphCalendarCoordinator(DataUpdateCoordinator):
                 for item in events or []
                 if str(item.get("art") or "").strip().casefold() in FREE_DAY_EVENT_TYPES
             ]
-            filtered = relevant_calendar_events(events, self.event_types)
+            filtered = hide_calendar_events(
+                relevant_calendar_events(events, self.event_types),
+                self.hidden_terms,
+            )
             self._sph_items = [
                 {**dict(item), "quelle": "sph"}
                 for item in filtered

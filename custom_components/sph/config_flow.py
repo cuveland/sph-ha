@@ -12,11 +12,13 @@ from homeassistant.helpers.selector import (
     SelectSelector,
     SelectSelectorConfig,
     TextSelector,
+    TextSelectorConfig,
 )
 
 from .const import (
     CONF_ACTIVE_MODULES,
     CONF_CALENDAR_EVENT_TYPES,
+    CONF_CALENDAR_HIDDEN_TERMS,
     CONF_CHILD_NAME,
     CONF_CHILD_SHORTCUT,
     CONF_COMBINE_CALENDARS,
@@ -34,6 +36,7 @@ from .const import (
     CONF_TIMETABLE_OUTPUT,
     CONF_UPDATE_INTERVAL,
     DEFAULT_CALENDAR_EVENT_TYPES,
+    DEFAULT_CALENDAR_HIDDEN_TERMS,
     DEFAULT_COMBINE_CALENDARS,
     DEFAULT_FIRST_LESSON,
     DEFAULT_MODULE_ENABLED,
@@ -298,6 +301,9 @@ class SphOptionsFlow(OptionsFlow):
                     CONF_CALENDAR_EVENT_TYPES: _parse_calendar_types(
                         user_input.get(CONF_CALENDAR_EVENT_TYPES)
                     ),
+                    CONF_CALENDAR_HIDDEN_TERMS: _parse_calendar_types(
+                        user_input.get(CONF_CALENDAR_HIDDEN_TERMS)
+                    ),
                 }
             )
             _store_active_modules(data, user_input.get(CONF_ACTIVE_MODULES, []))
@@ -320,6 +326,10 @@ class SphOptionsFlow(OptionsFlow):
 
         calendar_types = _calendar_types_to_text(
             values.get(CONF_CALENDAR_EVENT_TYPES, DEFAULT_CALENDAR_EVENT_TYPES)
+        )
+
+        hidden_terms = _calendar_types_to_text(
+            values.get(CONF_CALENDAR_HIDDEN_TERMS, DEFAULT_CALENDAR_HIDDEN_TERMS)
         )
 
         return vol.Schema(
@@ -377,6 +387,10 @@ class SphOptionsFlow(OptionsFlow):
                     CONF_CALENDAR_EVENT_TYPES,
                     description={"suggested_value": calendar_types},
                 ): TextSelector(),
+                vol.Optional(
+                    CONF_CALENDAR_HIDDEN_TERMS,
+                    description={"suggested_value": hidden_terms},
+                ): TextSelector(TextSelectorConfig(multiline=True)),
                 vol.Required(
                     CONF_ACTIVE_MODULES,
                     default=active_modules,

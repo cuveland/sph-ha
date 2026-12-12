@@ -6,6 +6,7 @@ CONF_CHILD_NAME = "child_name"
 CONF_CHILD_SHORTCUT = "child_shortcut"
 CONF_UPDATE_INTERVAL = "update_interval"
 CONF_CALENDAR_EVENT_TYPES = "calendar_event_types"
+CONF_CALENDAR_HIDDEN_TERMS = "calendar_hidden_terms"
 CONF_ACTIVE_MODULES = "active_modules"
 CONF_TIMETABLE_OUTPUT = "timetable_output"
 CONF_SCHOOL_DISTRICT = "school_district"
@@ -29,6 +30,7 @@ DEFAULT_UPDATE_INTERVAL = 60
 DEFAULT_FIRST_LESSON = 1
 # Empty means: do not filter calendar event types, keep all entries.
 DEFAULT_CALENDAR_EVENT_TYPES = []
+DEFAULT_CALENDAR_HIDDEN_TERMS = []
 DEFAULT_MODULE_ENABLED = True
 # By default, timetable, school calendar and learning-group appointments are
 # exposed through one native SPH calendar. The individual sensors stay separate.
