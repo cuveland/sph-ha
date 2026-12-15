@@ -80,6 +80,9 @@ class SphVertretungSensor(CoordinatorEntity, SensorEntity):
         self._attr_name = f"Vertretungsplan {child_label(entry)}"
 
     def _current_data(self):
+        data = getattr(self.coordinator, "child_data", None)
+        if data is not None:
+            return data
         return self.coordinator.data or self.coordinator.last_successful_data or {}
 
     @property

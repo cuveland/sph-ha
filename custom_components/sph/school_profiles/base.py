@@ -208,7 +208,13 @@ class SchoolProfile:
                 item = dict(value)
                 raw = str(item.get("art") or "").strip()
                 if raw:
-                    item["art_lang"] = self.resolve_substitution_label(raw) or item.get("art_lang") or raw
+                    # Only an explicit profile label replaces the core's
+                    # normalized label (e.g. "Raumvertretung" -> "Raumänderung").
+                    item["art_lang"] = (
+                        self.substitution_labels.get(raw)
+                        or item.get("art_lang")
+                        or self.resolve_substitution_label(raw)
+                    )
                 return {key: labels(child) for key, child in item.items()}
             return value
 
@@ -232,5 +238,9 @@ class SchoolProfile:
         if substitution:
             raw = str(substitution.get("art") or "").strip()
             if raw:
-                result["label"] = self.resolve_substitution_label(raw) or result.get("label", "")
+                result["label"] = (
+                    self.substitution_labels.get(raw)
+                    or result.get("label", "")
+                    or self.resolve_substitution_label(raw)
+                )
         return result
