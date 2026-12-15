@@ -1,4 +1,4 @@
-import { schoolCard, schoolTeacher } from "./school-profile.js?v=0.6.0";
+import { schoolCard, schoolTeacher } from "./school-profile.js?v=0.6.1.2";
 class SphLerngruppenCard extends HTMLElement {
   setConfig(config) {
     this.config = config || {};
