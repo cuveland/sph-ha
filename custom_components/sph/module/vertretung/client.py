@@ -34,6 +34,8 @@ ART_NAMES = {
     "taus": "Tausch",
     "freis": "Freistunde",
     "raum": "Raumänderung",
+    "raumvertretung": "Raumänderung",
+    "raumwechsel": "Raumänderung",
     "statt-vertretung": "Statt-Vertretung",
     "paus": "Pausenaufsicht",
     "ses": "Sonderunterricht",

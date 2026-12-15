@@ -57,7 +57,7 @@ Weitere Einstellungen können später über die Integrationsoptionen geändert w
 | **Gemeinsamen SPH-Kalender verwenden** | Fasst Stundenplan, Schulkalender und Lerngruppen in einer gemeinsamen Kalenderansicht zusammen. Alternativ können die Kalender getrennt verwendet werden. |
 | **Schulamtsbezirk für bewegliche Ferientage** | Lädt die für den ausgewählten hessischen Schulamtsbezirk veröffentlichten beweglichen Ferientage und berücksichtigt sie bei schulfreien Tagen. |
 | **Kalenderarten** | Filtert die Arten des SPH-Schulkalenders. Bleibt das Feld leer, werden alle Kalenderarten übernommen. Mit vorangestelltem `-` wird eine Art ausgeschlossen, z. B. `-Schulwochen`. |
-| **Termine ausblenden** | Stichwörter, durch Komma oder Zeilenumbruch getrennt. Termine, deren Titel eines davon enthält (ohne Groß-/Kleinschreibung), werden aus Kalender und Sensoren entfernt, z. B. `SV Stunde, E-Phase`. Ferientermine wirken trotzdem auf den Stundenplan. |
+| **Termine ausblenden** | Stichwörter, durch Komma oder Zeilenumbruch getrennt. Termine, deren Titel eines davon enthält (ohne Groß-/Kleinschreibung), werden aus Kalender und Sensoren entfernt, z. B. `SV Stunde, E-Phase`. Ferientermine wirken trotzdem auf den Stundenplan. Dieselben Stichwörter blenden auch Tageshinweise des Vertretungsplans aus. |
 | **Aktive Module** | Legt fest, welche Bereiche der Integration verwendet werden sollen. |
 
 Änderungen an den Optionen werden gespeichert und die Integration anschließend automatisch neu geladen.

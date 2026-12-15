@@ -39,6 +39,9 @@ class SphFirstLessonCancelledSensor(CoordinatorEntity, BinarySensorEntity):
         return today() if self.offset == 0 else tomorrow()
 
     def _current_data(self):
+        data = getattr(self.coordinator, "child_data", None)
+        if data is not None:
+            return data
         return self.coordinator.data or self.coordinator.last_successful_data or {}
 
     @property

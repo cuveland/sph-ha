@@ -78,6 +78,7 @@ class VertretungParserTest(unittest.TestCase):
         self.assertEqual(resolve("taus"), "Tausch")
         self.assertEqual(resolve("Entf."), "Entfall")
         self.assertEqual(resolve("Wandertag"), "Wandertag")
+        self.assertEqual(resolve("Raumvertretung"), "Raumänderung")
         self.assertEqual(SphVertretungClient._parse_lessons("1 - 3"), [1, 2, 3])
         self.assertEqual(SphVertretungClient._parse_lessons("4"), [4])
 

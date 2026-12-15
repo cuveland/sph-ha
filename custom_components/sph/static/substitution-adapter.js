@@ -100,6 +100,11 @@ function findInternalEntry(card, rawLesson, date) {
   });
   if (!candidates.length) return null;
 
+  // "plan_fach" names the child's lesson the integration matched the entry to.
+  const planned = candidates.filter(entry => entry.plan_fach);
+  if (planned.length) {
+    return planned.find(entry => norm(entry.plan_fach) === norm(rawLesson?.subject)) || null;
+  }
   return candidates.find(entry => subjectMatches(entry, rawLesson))
     || (candidates.length === 1 ? candidates[0] : null);
 }
@@ -125,7 +130,11 @@ function applyInternal(card, adjustedLesson, rawLesson, date) {
   const cancelled = Boolean(entry.entfall) || /entfall|ausfall|freistunde|freisetzung/i.test(rawLabel);
   const newCode = entry.fach || entry.subject || rawLesson.subject;
   const oldCode = entry.fach_alt || entry.fach_original || entry.subject_original || rawLesson.subject;
-  const changed = !cancelled && newCode && oldCode && norm(newCode) !== norm(oldCode);
+  // The integration compares subject families and sets "fachwechsel";
+  // comparing raw codes would flag "Chem" vs. "Chemie" as a change.
+  const changed = "fachwechsel" in entry
+    ? Boolean(entry.fachwechsel) && !cancelled
+    : !cancelled && newCode && oldCode && norm(newCode) !== norm(oldCode);
   const baseSubject = adjustedLesson.displaySubject || adjustedLesson.fach || adjustedLesson.subject || "Unterricht";
   const displaySubject = cancelled
     ? baseSubject

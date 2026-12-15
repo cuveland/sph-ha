@@ -130,6 +130,9 @@ class SphTimetableCalendar(CoordinatorEntity, CalendarEntity):
         coordinator = self.substitution_coordinator
         if coordinator is None or not getattr(coordinator, "enabled", False):
             return {}
+        data = getattr(coordinator, "child_data", None)
+        if data is not None:
+            return data
         return coordinator.data or getattr(coordinator, "last_successful_data", None) or {}
 
     @staticmethod

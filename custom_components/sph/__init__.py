@@ -301,6 +301,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         _LOGGER.warning("Schulportal Hessen Lerngruppen für %s aktuell nicht verfügbar: %s", entry.title, err)
 
     vertretung = SphVertretungCoordinator(hass, entry, auth)
+    vertretung.attach_timetable(timetable)
     if vertretung.enabled:
         try:
             await vertretung.async_config_entry_first_refresh()

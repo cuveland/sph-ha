@@ -122,8 +122,14 @@ class SphVertretungsplanCard extends HTMLElement {
           : `Raum ${this._escape(entry.raum)}`
       );
     }
-    if (entry.vertreter) details.push(`Vertretung ${this._escape(entry.vertreter)}`);
-    if (entry.lehrer) details.push(`für ${this._escape(entry.lehrer)}`);
+    const substitute = String(entry.vertreter || "").trim();
+    const regular = String(entry.lehrer || "").trim();
+    if (substitute && substitute !== regular) {
+      details.push(`Vertretung ${this._escape(substitute)}`);
+      if (regular) details.push(`für ${this._escape(regular)}`);
+    } else if (regular) {
+      details.push(this._escape(regular));
+    }
     if (entry.klasse) details.push(this._escape(entry.klasse));
 
     return `<div class="entry${cancelled ? " cancelled" : ""}">

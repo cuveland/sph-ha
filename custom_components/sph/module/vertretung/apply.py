@@ -100,6 +100,15 @@ def find_substitution(data: dict, target: date, lesson: dict, child_class: str =
     if not candidates:
         return None
 
+    # "plan_fach" names the child's lesson api/substitutions.py matched the
+    # entry to; when present it decides.
+    planned = [entry for entry in candidates if entry.get("plan_fach")]
+    if planned:
+        return next(
+            (entry for entry in planned if _norm(entry.get("plan_fach")) == _norm(lesson.get("subject"))),
+            None,
+        )
+
     # Prefer an exact subject match. Some SPH rows omit Fach_alt and expose only
     # a shortened/current subject. A unique class+period entry is still safe to
     # apply and prevents teacher/room changes from being silently discarded.
@@ -138,7 +147,14 @@ def apply_substitution(lesson: dict, entry: dict | None) -> dict:
         or entry.get("subject_original")
         or lesson.get("subject")
     )
-    changed = bool(new_code and old_code and not cancelled and _norm(new_code) != _norm(old_code))
+    if "fachwechsel" in entry:
+        # Set by api/substitutions.py, which compares subject families
+        # ("Chem" and "Chemie" are the same subject).
+        changed = bool(entry.get("fachwechsel")) and not cancelled
+    else:
+        changed = bool(
+            new_code and old_code and not cancelled and _norm(new_code) != _norm(old_code)
+        )
     subject = base_subject if cancelled else (
         str(entry.get("fach_lang") or "").strip() or subject_name(new_code) or base_subject
     )

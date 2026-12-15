@@ -22,7 +22,9 @@ def enrich_entries(entries):
 
 def vertretung_payload(coordinator, timetable_coordinator, entry) -> dict:
     """Build the complete substitution-plan payload for normal and JSON sensors."""
-    data = coordinator.data or coordinator.last_successful_data or {}
+    data = getattr(coordinator, "child_data", None)
+    if data is None:
+        data = coordinator.data or coordinator.last_successful_data or {}
     days = plan_days(data)
     timetable_data = (
         timetable_coordinator.data
@@ -45,7 +47,9 @@ def vertretung_payload(coordinator, timetable_coordinator, entry) -> dict:
         "anzahl_morgen": len(morgen),
         "entfaelle_heute": sum(1 for item in heute if item.get("entfall")),
         "entfaelle_morgen": sum(1 for item in morgen if item.get("entfall")),
-        "hinweise": [note for day in days for note in day.get("hinweise", [])],
+        "hinweise": list(
+            dict.fromkeys(note for day in days for note in day.get("hinweise", []))
+        ),
         "aktualisiert": data.get("aktualisiert"),
         "wird_aktualisiert": bool(data.get("wird_aktualisiert")),
         "geplante_tage": [day.get("datum") for day in days],

@@ -298,6 +298,12 @@ Normalisierte Felder umfassen unter anderem:
 - `entfall`
 - `hinweis`
 
+### Zuordnung zum Kind
+
+Für Schülerkonten listet das SPH alle Einträge der Klasse, auch solche für Kurse, die das Kind nicht besucht (andere Religions-/Ethikgruppen, Chor, Orchester, jahrgangsübergreifende Angebote). `api/substitutions.py` ordnet jeden Eintrag einer Stunde des eigenen Plans zu: gleiche Stunde und gleiche Fachfamilie (`fach_alt` oder `fach`) oder gleiche reguläre Lehrkraft (`lehrer`). Zugeordnete Einträge erhalten `plan_fach`, `plan_lehrer` und `fachwechsel` (Fachfamilien verschieden, kein Entfall). Einträge ohne zugeordnete Stunde bleiben nur, wenn sie allein die Klasse des Kindes nennen und keine seiner Stunden überlappen (z. B. Zusatzunterricht). Ohne eigenen Plan wird nichts gefiltert.
+
+Der Vertretungs-Coordinator stellt das Ergebnis als `child_data` bereit; Sensoren, Entfall-Sensoren und der Stundenplan-Kalender verwenden es. Tageshinweise mit einem der konfigurierten Ausblende-Stichwörter (`calendar_hidden_terms`) und doppelte Hinweise entfallen. SPH-Arten wie „Raumvertretung“ werden als „Raumänderung“ ausgegeben.
+
 ### Sensoren
 
 - `sensor.vertretungsplan_<kind>_<kürzel>`
