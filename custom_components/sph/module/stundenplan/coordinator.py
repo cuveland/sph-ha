@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date, datetime, time, timedelta
 import logging
 
+from homeassistant.core import callback
 from homeassistant.helpers.event import (
     async_call_later,
     async_track_state_change_event,
@@ -251,6 +252,7 @@ class SphTimetableCoordinator(DataUpdateCoordinator):
         async def _refresh(_now=None):
             await self.async_refresh_free_days()
 
+        @callback
         def _calendar_changed(_event):
             self.hass.async_create_task(self.async_refresh_free_days())
 
