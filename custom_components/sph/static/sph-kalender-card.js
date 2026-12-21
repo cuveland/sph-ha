@@ -1,4 +1,4 @@
-import { schoolCard, schoolDescription } from "./school-profile.js?v=0.6.1.2";
+import { schoolCard, schoolDescription } from "./school-profile.js?v=0.6.1.3";
 class SphKalenderCard extends HTMLElement {
   constructor() {
     super();

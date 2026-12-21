@@ -1,4 +1,4 @@
-import { escapeHtml, schoolLesson, schoolNews, schoolTeacher } from "./school-profile.js?v=0.6.1.2";
+import { escapeHtml, schoolLesson, schoolNews, schoolTeacher } from "./school-profile.js?v=0.6.1.3";
 
 const norm = value => String(value ?? "")
   .trim()

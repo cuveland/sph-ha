@@ -1,5 +1,5 @@
-import { schoolCard, visibleSchoolBadges, schoolNow, selectSchoolWeek, schoolHeading, schoolBadges, schoolClasses, schoolStyles } from "./school-profile.js?v=0.6.1.2";
-import { substitutionLesson } from "./substitution-adapter.js?v=0.6.1.2";
+import { schoolCard, visibleSchoolBadges, schoolNow, selectSchoolWeek, schoolHeading, schoolBadges, schoolClasses, schoolStyles } from "./school-profile.js?v=0.6.1.3";
+import { substitutionLesson } from "./substitution-adapter.js?v=0.6.1.3";
 class SphStundenplanGridCard extends HTMLElement {
   static schoolWeekView = true;
   setConfig(config) {
